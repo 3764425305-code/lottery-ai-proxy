@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>六合彩 AI 综合分析</title>
+<style>
+:root{--bg:#080d18;--card:rgba(20,29,46,.72);--stroke:rgba(255,255,255,.1);--muted:#92a2bb;--text:#eef4ff;--blue:#76a9ff;--gold:#ffcc72;--green:#65dfb1}
+*{box-sizing:border-box}body{margin:0;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 15% 0%,#182c52 0,transparent 42%),radial-gradient(ellipse at 100% 20%,#192443 0,transparent 38%),var(--bg);min-height:100vh}
+header{padding:24px 18px 12px;max-width:1100px;margin:auto}h1{font-size:25px;margin:4px 0 8px;letter-spacing:.3px}.sub{font-size:13px;color:var(--muted)}.wrap{max-width:1100px;margin:auto;padding:12px 16px 60px}.hero{border:1px solid var(--stroke);background:linear-gradient(135deg,rgba(50,85,146,.28),rgba(20,29,46,.65));padding:18px;border-radius:24px;box-shadow:0 20px 60px #0003}.heroTop{display:flex;justify-content:space-between;gap:10px;align-items:center}.tag{font-size:11px;padding:6px 10px;border:1px solid #42638f;border-radius:99px;color:#b9d2ff}.balls{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.ball{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;color:#152033;font-weight:800;background:linear-gradient(145deg,#fff,#cbd8e9);box-shadow:inset -3px -4px 5px #71809644,0 3px 9px #0005}.ball.red{background:linear-gradient(145deg,#ffaaa4,#d84143)}.ball.blue{background:linear-gradient(145deg,#9ddcff,#328ac8)}.ball.green{background:linear-gradient(145deg,#a5f2cf,#28a576)}.ball.gold{background:linear-gradient(145deg,#fff0b3,#dca54d)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}.stat,.panel{background:var(--card);border:1px solid var(--stroke);border-radius:20px;padding:15px;backdrop-filter:blur(18px)}.stat small{color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:9px}.panel{margin-top:14px}.panel h2{font-size:16px;margin:0 0 12px}.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0}.tab{border:1px solid var(--stroke);color:var(--muted);background:#101827;padding:10px 14px;border-radius:12px;white-space:nowrap}.tab.active{color:#eaf2ff;border-color:#6387ca;background:#203458}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{background:linear-gradient(135deg,#5284df,#3159a4);border:0;color:white;padding:11px 14px;border-radius:12px;font-weight:700;cursor:pointer}.btn.secondary{background:#18253b;border:1px solid var(--stroke)}input,textarea,select{background:#0c1422;border:1px solid var(--stroke);border-radius:12px;color:var(--text);padding:11px;width:100%;font:inherit}textarea{min-height:95px;resize:vertical}.field{flex:1;min-width:160px}.label{font-size:12px;color:var(--muted);display:block;margin:8px 0}.numbers{display:flex;gap:5px;flex-wrap:wrap}.mini{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#253550;font-size:12px;font-weight:700}.mini.hot{background:#813f4b}.mini.cold{background:#234f7b}.pill{padding:6px 9px;border-radius:9px;background:#16243b;color:#bfd5ff;font-size:12px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--stroke)}.table th{color:var(--muted);font-weight:500}.bar{height:7px;background:#202b3e;border-radius:20px;overflow:hidden;margin-top:5px}.bar>i{display:block;height:100%;background:linear-gradient(90deg,#5795e7,#70dbb6);border-radius:20px}.note{font-size:12px;line-height:1.6;color:var(--muted)}.hide{display:none}.platform{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-bottom:8px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}.drawcard{border:1px solid var(--stroke);border-radius:16px;padding:12px;margin:10px 0;background:#0e1726}.drawhead{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:10px}.drawhead span{color:var(--muted);font-size:12px}.drawballs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}.dball{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:39px}.blabel{font-size:11px;color:var(--muted);white-space:nowrap}.dplus{font-size:22px;font-weight:800;line-height:39px;color:var(--text)}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}header{padding-top:20px}.stat strong{font-size:21px}.panel{padding:13px}.platform{grid-template-columns:1fr}.balls{gap:6px}.ball{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<header><h1>🎱六合彩 AI 综合分析</h1><div class="sub">多来源观点融合 · 历史统计 · 交叉评分 · 组合参考</div></header>
+<div class="wrap">
+<section class="hero">
+<div class="heroTop"><div><b>分析工作台</b><div class="sub" style="margin-top:5px">香港 / 澳门分区数据 + 公开平台观点 + 分区统计</div></div><span class="tag">统计参考</span></div>
+<div class="row" style="margin-top:14px"><div class="field"><label class="label">数据地区</label><select id="region" onchange="analyze()"><option value="all">香港 + 澳门</option><option value="HK">香港</option><option value="MO">澳门</option></select></div><div class="field"><label class="label">分析周期</label><select id="period" onchange="analyze()"><option value="10">最近10期</option><option value="30" selected>最近30期</option><option value="50">最近50期</option><option value="100">最近100期</option><option value="all">全部录入数据</option></select></div><div class="field"><label class="label">生成组合数量</label><select id="comboCount"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div><button class="btn" onclick="analyze()">开始分析</button></div>
+<div class="grid" style="margin-bottom:0">
+<div class="stat"><small>录入期数</small><strong id="drawCount">0</strong></div><div class="stat"><small>数据状态</small><strong id="dataStatus" style="font-size:16px">待导入</strong></div><div class="stat"><small>来源观点</small><strong id="sourceCount">0</strong></div><div class="stat"><small>数据模式</small><strong style="font-size:16px">本地分析</strong></div>
+</div></section>
+<div class="tabs"><button class="tab active" onclick="showTab('dashboard',this)">综合分析</button><button class="tab" onclick="showTab('history',this)">历史数据</button><button class="tab" onclick="showTab('platform',this)">平台观点</button><button class="tab" onclick="showTab('settings',this)">导入 / 设置</button></div>
+<div id="dashboard">
+<div class="panel"><h2>号码综合参考池</h2><div id="pool" class="balls"><span class="note">导入数据后点击开始分析</span></div><div class="note">香港与澳门数据按地区筛选。不同彩票玩法的号码规则不同，系统不会将不兼容的数据直接混合。统计结果不构成中奖概率。</div></div>
+<div class="panel"><h2>下期预测（综合大数据多方位分析）</h2><div id="combos"></div><div class="note">每组 6 个正码 + 1 个特码。第一组为锁定推荐（评分最高的 6 个号码），同一份数据点多少次结果都一样；只有新开奖进来、数据变了，预测才会更新。仅供参考，不能提高中奖概率。</div></div>
+<div class="grid"><div class="stat"><small>奇 / 偶</small><strong id="oddEven">—</strong></div><div class="stat"><small>大 / 小</small><strong id="bigSmall">—</strong></div><div class="stat"><small>区间结构</small><strong id="rangeMix">—</strong></div><div class="stat"><small>平台交集</small><strong id="platformOverlap">—</strong></div></div>
+<div class="panel"><h2>频率排行</h2><div id="freq"></div></div>
+<div class="panel"><h2>当前遗漏排行</h2><div id="miss"></div></div>
+<div class="panel"><h2>号码区间分布</h2><div id="ranges"></div></div>
+</div>
+<div id="history" class="hide"><div class="panel"><h2>香港 / 澳门历史开奖数据</h2><div class="note">每条数据会标记地区。香港六合彩与澳门彩票玩法、号码范围可能不同，不能未经核实直接混算；澳门数据请按对应游戏规则单独录入。</div><div id="historyTable"></div></div></div>
+<div id="platform" class="hide"><div class="panel"><h2>香港 / 澳门公开平台观点</h2><div class="note">每条观点需选择地区及对应游戏。平台推荐号码会参与所属地区分析；当前HTML不自动联网抓取。</div><div id="platformList"></div><button class="btn secondary" onclick="addPlatform()">＋ 添加平台观点</button><button class="btn" onclick="savePlatforms()">保存并分析</button></div></div>
+<div id="settings" class="hide">
+<div class="panel"><h2>自动同步公开开奖数据</h2>
+<div class="note">连接第三方公开 JSON 接口，自动拉取历史开奖并写入本机数据。接口可用性、跨域权限及数据准确性取决于数据提供方；请以官方公告核对。此功能只同步开奖，不会自动抓取各平台预测观点。</div>
+<div class="row"><div class="field"><label class="label">同步地区</label><select id="syncRegion"><option value="HK">香港六合彩</option><option value="MO">澳门六合彩（第三方数据源）</option></select></div>
+<div class="field"><label class="label">同步期数</label><select id="syncLimit"><option value="30">最近30期</option><option value="100" selected>最近100期</option><option value="200">最近200期</option></select></div></div>
+<label class="label">数据接口地址（可修改）</label>
+<input id="apiUrl" value="https://raw.githubusercontent.com/3764425305-code/lottery-ai-proxy/main/data/draws.json" />
+<div class="row" style="margin-top:10px"><button class="btn" onclick="syncDraws()">立即联网同步</button><button class="btn secondary" onclick="setApiForRegion()">恢复该地区默认接口</button></div>
+<div id="syncStatus" class="note" style="margin-top:10px">尚未连接</div>
+<p class="note">默认香港接口：Marksix6 聚合 JSON；澳门接口：amlyc 历史开奖 JSON。若浏览器提示 CORS/网络错误，需要部署一个后端代理服务，单独 HTML 无法绕过网站的跨域限制。</p>
+</div>
+<div class="panel"><h2>导入香港历史开奖</h2><label class="label">每行：期号,日期,号码（7个）</label><textarea id="inputData" placeholder="26/123,2026-11-20,01 05 11 19 28 40 44&#10;26/122,2026-11-18,02 08 13 20 31 35 49"></textarea><div class="row"><button class="btn" onclick="importData('HK')">导入香港数据</button><button class="btn secondary" onclick="loadDemo()">加载演示数据</button><button class="btn secondary" onclick="clearData()">清除数据</button></div><p class="note">数据保存在当前浏览器的本地存储中。演示数据为随机生成，不是真实开奖结果。要导入真实数据，请粘贴可靠来源的数据。</p></div><div class="panel"><h2>导入澳门相关开奖数据</h2><label class="label">请确认澳门具体彩票游戏及号码规则后再导入；每行：期号,日期,号码（按该游戏规则）</label><textarea id="macauInput" placeholder="澳门游戏期号,开奖日期,开奖号码"></textarea><button class="btn" onclick="importData('MO')">导入澳门数据</button><p class="note">澳门不同彩票游戏的号码范围和开奖机制可能不同。本工具不会把不同玩法的数据当成同一种彩票模型。</p></div><div class="panel"><h2>统计设置</h2><label class="label">特码分析</label><select id="special"><option value="exclude">号码池仅统计正码（前6）</option><option value="include">正码和特码均纳入频率</option></select><label class="label">分析说明</label><p class="note">由于六合彩抽奖具有随机性，频率、遗漏及平台意见交集不能可靠预测下一期结果。请勿将结果当作财务决策依据。</p></div></div>
+</div>
+<div class="footer">六合彩统计工具 · 数据真实性优先 · 仅供娱乐与统计研究</div>
+</div>
+<script>
+const KEY='marksix_ai_local_v1', PKEY='marksix_ai_platform_v1';let draws=[],platforms=[];
+function load(){try{draws=JSON.parse(localStorage.getItem(KEY)||'[]');platforms=JSON.parse(localStorage.getItem(PKEY)||'[]')}catch(e){draws=[];platforms=[]}updateMeta()}
+function updateMeta(){document.getElementById('drawCount').textContent=draws.length;document.getElementById('dataStatus').textContent=draws.length?'已载入':'待导入';document.getElementById('sourceCount').textContent=platforms.length+' 条观点'}
+function showTab(id,b){['dashboard','history','platform','settings'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(id==='history')renderHistory();if(id==='platform')renderPlatforms()}
+function parseNums(s){return (s.match(/\d{1,2}/g)||[]).map(x=>+x).filter(x=>x>=1&&x<=49)}
+function importData(region='HK'){let raw=document.getElementById(region==='MO'?'macauInput':'inputData').value.trim();if(!raw)return alert('请先粘贴数据');let parsed=[];raw.split(/\n/).forEach(line=>{let parts=line.trim().split(/[,，\t]/);if(parts.length<3)return;let nums=parseNums(parts.slice(2).join(' '));if(nums.length>=6 && new Set(nums).size===nums.length)parsed.push({id:parts[0].trim(),date:parts[1].trim(),nums:nums.slice(0,7),region})});if(!parsed.length)return alert('未识别到数据，请检查格式');draws=draws.filter(d=>(d.region||'HK')!==region).concat(parsed);localStorage.setItem(KEY,JSON.stringify(draws));updateMeta();analyze();alert('已导入 '+parsed.length+' 条'+(region==='HK'?'香港':'澳门')+'数据')}
+function clearData(){if(!confirm('清除当前历史数据和平台观点？'))return;draws=[];platforms=[];localStorage.removeItem(KEY);localStorage.removeItem(PKEY);updateMeta();analyze()}
+function loadDemo(){draws=[];for(let i=0;i<40;i++){let nums=[];while(nums.length<7){let n=1+Math.floor(Math.random()*49);if(!nums.includes(n))nums.push(n)}nums.sort((a,b)=>a-b);draws.push({id:'DEMO-'+(40-i),date:'演示数据',nums})}localStorage.setItem(KEY,JSON.stringify(draws));updateMeta();analyze();alert('已载入40期随机演示数据，不是真实开奖')}
+function selectedDraws(){let p=document.getElementById('period').value,r=document.getElementById('region').value;let list=draws.filter(d=>r==='all'||(d.region||'HK')===r);return p==='all'?list:list.slice(0,+p)}
+function analyze(){
+let ds=selectedDraws();
+if(!draws.length || !ds.length){
+ updateMeta();
+ const msg=!draws.length?'还没有可分析的开奖数据。请先进入「导入 / 设置」，粘贴真实历史开奖数据，或点击「加载演示数据」测试功能。':'当前地区没有数据。请切换地区，或先导入该地区的开奖数据。';
+ ['pool','freq','miss','combos','ranges'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<div class="note">'+msg+'</div>'});
+ ['oddEven','bigSmall','rangeMix','platformOverlap'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='—'});
+ return;
+ }
+let include=document.getElementById('special').value==='include',statDraws=ds.map(d=>include?d.nums:d.nums.slice(0,6));let freq=Array(50).fill(0);statDraws.forEach(a=>a.forEach(n=>freq[n]++));let miss=Array(50).fill(0);for(let n=1;n<=49;n++){let found=false;for(let i=0;i<statDraws.length;i++){if(statDraws[i].includes(n)){found=true;break}miss[n]++}if(found){}}
+let rank=Array.from({length:49},(_,i)=>i+1).map(n=>({n,f:freq[n],m:miss[n]}));
+let activeRegion=document.getElementById('region').value;let activePlatforms=platforms.filter(p=>activeRegion==='all'||(p.region||'HK')===activeRegion);let ps=Array(50).fill(0);activePlatforms.forEach(p=>(p.nums||[]).forEach(n=>ps[n]+=Number(p.weight||1))); 
+let maxF=Math.max(1,...rank.map(x=>x.f)),maxM=Math.max(1,...rank.map(x=>x.m)),maxP=Math.max(1,...ps);
+rank.forEach(x=>{x.ps=ps[x.n];x.score=(x.f/maxF)*.45+(x.m/maxM)*.15+(x.ps/maxP)*.40});
+let sorted=rank.slice().sort((a,b)=>b.score-a.score||b.f-a.f),pool=sorted.slice(0,16).map(x=>x.n).sort((a,b)=>a-b);renderBalls(pool,'pool');document.getElementById('freq').innerHTML=rank.slice().sort((a,b)=>b.f-a.f).slice(0,12).map(x=>rowBar(x.n,x.f,ds.length*6)).join('');
+document.getElementById('miss').innerHTML=rank.slice().sort((a,b)=>b.m-a.m).slice(0,12).map(x=>rowBar(x.n,x.m,Math.max(...miss))).join('');
+let odd=pool.filter(n=>n%2).length,small=pool.filter(n=>n<=24).length;document.getElementById('oddEven').textContent=odd+'/'+(pool.length-odd);document.getElementById('bigSmall').textContent=(pool.length-small)+'/'+small;
+let ranges=[0,0,0,0,0];pool.forEach(n=>ranges[Math.min(4,Math.floor((n-1)/10))]++);document.getElementById('rangeMix').textContent=ranges.join('/');
+let common=activePlatforms.flatMap(p=>p.nums||[]),counts={};common.forEach(n=>counts[n]=(counts[n]||0)+1);let overlaps=Object.entries(counts).filter(([n,c])=>c>=Math.max(2,activePlatforms.length/2)).map(([n])=>+n);document.getElementById('platformOverlap').textContent=platforms.length?overlaps.length+'码':'未录入';
+let rhtml=ranges.map((v,i)=>`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${i*10+1}-${Math.min(i*10+10,49)}</span><span>${v}</span></div><div class="bar"><i style="width:${v/pool.length*100}%"></i></div></div>`).join('');document.getElementById('ranges').innerHTML=rhtml;
+generateCombos(sorted,ds);renderHistory();updateMeta()}
+function rowBar(n,v,max){return `<div style="margin:9px 0"><div class="row" style="justify-content:space-between"><span><span class="mini ${v>=max*.75?'hot':v<=max*.2?'cold':''}" style="display:inline-grid">${String(n).padStart(2,'0')}</span></span><span>${v}</span></div><div class="bar"><i style="width:${max?Math.max(3,v/max*100):0}%"></i></div></div>`}
+function renderBalls(nums,id){document.getElementById(id).innerHTML=nums.map(n=>`<span class="ball ${color(n)}">${String(n).padStart(2,'0')}</span>`).join('')}
+function color(n){let red=[1,2,7,8,12,13,18,19,23,24,29,30,34,35,40,45,46];let blue=[3,4,9,10,14,15,20,25,26,31,36,37,41,42,47,48];return red.includes(n)?'red':blue.includes(n)?'blue':'green'}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hashSeed(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function comboHtml(idx,combo,sp,locked){return `<div style="margin:12px 0"><div class="note">${locked?'锁定推荐（评分最高）':'下期预测组合 '+idx}</div><div class="balls">${combo.map(n=>`<span class="ball ${color(n)}">${String(n).padStart(2,'0')}</span>`).join('')}<span class="dplus">+</span><span class="ball ${color(sp)}">${String(sp).padStart(2,'0')}</span></div></div>`}
+function generateCombos(rank,ds){let top=rank.slice(0,32).map(x=>x.n),cnt=+document.getElementById('comboCount').value,html='',seen=new Set();let spFreq={};(ds||[]).forEach(d=>{let sp=(d.nums||[])[6];if(sp>=1&&sp<=49)spFreq[sp]=(spFreq[sp]||0)+1});let spRank=Object.entries(spFreq).sort((a,b)=>b[1]-a[1]).map(([n])=>+n);if(spRank.length<3){rank.slice(0,12).forEach(x=>{if(!spRank.includes(x.n))spRank.push(x.n)})}let seedStr=(ds&&ds.length?ds[0].id+'|'+ds[0].date+'|':'')+rank.slice(0,16).map(x=>x.n+':'+x.score.toFixed(4)).join(',');let rnd=mulberry32(hashSeed(seedStr));let usedSp=new Set();function pickSp(combo,preferIdx){for(let k=preferIdx;k<spRank.length;k++){let n=spRank[k];if(!combo.includes(n)&&!usedSp.has(n))return n}for(let k=0;k<spRank.length;k++){let n=spRank[k];if(!combo.includes(n)&&!usedSp.has(n))return n}for(let k=0;k<spRank.length;k++){let n=spRank[k];if(!combo.includes(n))return n}return spRank[0]}let best=rank.slice(0,6).map(x=>x.n).sort((a,b)=>a-b);let sp1=pickSp(best,0);usedSp.add(sp1);seen.add(best.join(',')+'+'+sp1);html+=comboHtml(1,best,sp1,true);for(let i=1;i<cnt;i++){let combo=[],pool=top.slice();while(combo.length<6&&pool.length){let ws=pool.map(n=>Math.max(.05,rank.find(x=>x.n===n)?.score||.1)),sum=ws.reduce((a,b)=>a+b,0),r=rnd()*sum;let ix=0;while(ix<ws.length-1&&r>ws[ix]){r-=ws[ix];ix++}combo.push(pool.splice(ix,1)[0])}combo.sort((a,b)=>a-b);let sp=pickSp(combo,i);let k=combo.join(',')+'+'+sp;if(seen.has(k)){i--;continue}usedSp.add(sp);seen.add(k);html+=comboHtml(i+1,combo,sp,false)}document.getElementById('combos').innerHTML=html}
+const ZODIAC=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];
+const ELEMENT={4:'金',5:'金',12:'金',13:'金',26:'金',27:'金',34:'金',35:'金',42:'金',43:'金',8:'木',9:'木',16:'木',17:'木',24:'木',25:'木',38:'木',39:'木',46:'木',47:'木',1:'水',14:'水',15:'水',22:'水',23:'水',30:'水',31:'水',44:'水',45:'水',2:'火',3:'火',10:'火',11:'火',18:'火',19:'火',32:'火',33:'火',40:'火',41:'火',48:'火',49:'火',6:'土',7:'土',20:'土',21:'土',28:'土',29:'土',36:'土',37:'土'};
+function zodiacOf(n,dateStr){const y=parseInt(String(dateStr||'').slice(0,4),10)||2026;const yIdx=(((y-2026+6)%12)+12)%12;const idx=(((yIdx-(n-1))%12)+12)%12;return ZODIAC[idx]}
+function elementOf(n){return ELEMENT[n]||''}
+function renderHistory(){let el=document.getElementById('historyTable');if(!el)return;if(!draws.length){el.innerHTML='尚未导入数据';return}el.innerHTML=draws.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(d=>{const nums=d.nums||[];const main=nums.slice(0,6),sp=nums[6];const ball=n=>`<span class="dball"><span class="ball ${color(n)}">${String(n).padStart(2,'0')}</span><span class="blabel">${zodiacOf(n,d.date)}/${elementOf(n)}</span></span>`;return `<div class="drawcard"><div class="drawhead"><b>第 ${esc(d.id)}期</b><span>${(d.region||'HK')==='MO'?'澳门':'香港'} · ${esc(d.date)}</span></div><div class="drawballs">${main.map(n=>ball(n)).join('')}${sp!==undefined?`<span class="dplus">+</span>${ball(sp)}`:''}</div></div>`}).join('')}
+function addPlatform(){platforms.push({name:'',nums:[],region:'HK',game:'香港六合彩'});renderPlatforms()}
+function renderPlatforms(){let el=document.getElementById('platformList');if(!el)return;el.innerHTML=platforms.map((p,i)=>`<div class="platform"><select onchange="platforms[${i}].region=this.value;platforms[${i}].game=this.value==='MO'?'澳门相关游戏':'香港六合彩'"><option value="HK" ${((p.region||'HK')==='HK')?'selected':''}>香港观点</option><option value="MO" ${p.region==='MO'?'selected':''}>澳门观点</option></select><input placeholder="平台/来源名称" value="${esc(p.name)}" onchange="platforms[${i}].name=this.value"><input placeholder="号码，例如 03 08 17 22 31 45 49" value="${p.nums.join(' ')}" onchange="platforms[${i}].nums=parseNums(this.value)"></div>`).join('')}
+function savePlatforms(){platforms=platforms.filter(p=>p.name&&p.nums.length);localStorage.setItem(PKEY,JSON.stringify(platforms));updateMeta();analyze();alert('已保存香港及澳门平台观点；请注意不同彩票玩法应分别分析')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const API_DEFAULTS={
+ HK:'https://raw.githubusercontent.com/3764425305-code/lottery-ai-proxy/main/data/draws.json',
+ MO:'https://www.amlyc.com/api/lottery/history?page=1&limit=100'
+};
+function setApiForRegion(){
+ const r=document.getElementById('syncRegion').value;
+ document.getElementById('apiUrl').value=API_DEFAULTS[r];
+}
+document.getElementById('syncRegion').addEventListener('change',setApiForRegion);
+function collectObjects(obj,out=[]){
+ if(!obj)return out;
+ if(Array.isArray(obj)){obj.forEach(x=>collectObjects(x,out));return out}
+ if(typeof obj==='object'){
+  const vals=Object.values(obj);
+  const numField=['open_code','numbers','open_number','number','nums','code','result'].find(k=>obj[k]!==undefined);
+  if(numField){
+   let raw=obj[numField];
+   if(Array.isArray(raw))raw=raw.map(x=>typeof x==='object'?(x.num||x.number):x).join(',');
+   if(typeof raw==='string'){
+    const nums=parseNums(raw);
+    if(nums.length>=6)out.push({id:String(obj.expect||obj.period||obj.issue||obj.qi||obj.id||''),date:String(obj.open_time||obj.lottery_date||obj.date||obj.create_time||''),nums:nums.slice(0,7)});
+   }
+  }
+  vals.forEach(v=>{if(v&&typeof v==='object')collectObjects(v,out)});
+ }
+ return out;
+}
+async function syncDraws(){
+ const region=document.getElementById('syncRegion').value;
+ const url=document.getElementById('apiUrl').value.trim();
+ const status=document.getElementById('syncStatus');
+ if(!url){status.textContent='请填写接口地址';return}
+ status.textContent='正在连接数据源…';
+ try{
+  let records=[];
+  if(/draws\.json$/.test(url)){
+   const resp=await fetch(url,{headers:{'Accept':'application/json'}});
+   if(!resp.ok)throw new Error('HTTP '+resp.status);
+   const json=await resp.json();
+   const list=json[region.toLowerCase()]||json.draws||[];
+   records=list.map(d=>({id:String(d.id||''),date:String(d.date||''),nums:(d.nums||[]).slice(0,7)}));
+  }else if(region==='MO' && /amlyc\.com\/api\/lottery\/history/.test(url)){
+   const limit=Math.min(200,+document.getElementById('syncLimit').value);
+   const u=new URL(url);u.searchParams.set('page','1');u.searchParams.set('limit',String(limit));
+   const resp=await fetch(u.toString(),{headers:{'Accept':'application/json'}});
+   if(!resp.ok)throw new Error('HTTP '+resp.status);
+   const json=await resp.json();
+   if(json.code!==1)throw new Error(json.msg||'接口返回失败');
+   records=collectObjects(json.data?.list||[]);
+  }else{
+   const resp=await fetch(url,{headers:{'Accept':'application/json'}});
+   if(!resp.ok)throw new Error('HTTP '+resp.status);
+   const json=await resp.json();
+   records=collectObjects(json);
+   if(!records.length)throw new Error('接口已响应，但未识别到开奖记录字段；请检查接口格式');
+   records=records.slice(0,Math.min(200,+document.getElementById('syncLimit').value));
+  }
+  const valid=records.filter(d=>d.nums.length>=6 && d.nums.length<=7 && new Set(d.nums).size===d.nums.length && d.nums.every(n=>n>=1&&n<=49));
+  if(!valid.length)throw new Error('没有找到符合 1–49、6至7个号码规则的数据');
+  const existing=draws.filter(d=>(d.region||'HK')!==region);
+  const mapped=valid.map((d,i)=>({...d,id:d.id||('API-'+(i+1)),date:d.date||'接口未提供日期',region,source:'第三方公开API'}));
+  const unique=new Map();
+  mapped.forEach(d=>unique.set(d.id+'|'+d.date,d));
+  draws=existing.concat([...unique.values()]);
+  try{ localStorage.setItem(KEY,JSON.stringify(draws)); }catch(e){}
+  updateMeta();analyze();renderHistory();
+  status.textContent='同步成功：'+mapped.length+' 期；来源为第三方公开接口，建议与官方开奖结果核对。';
+ }catch(err){
+  status.textContent='同步失败：'+(err.message||String(err))+'。常见原因是接口跨域（CORS）或数据源暂时不可用。若是 CORS，需要后端代理，不能靠前端按钮解决。';
+ }
+}
+
+
+// 预置真实历史数据（香港六合彩 2026-10-27 至 2026-11-28，共 11 期；来源 marksixinfo.com 抄录香港赛马会）。
+// 因原接口在国内连不上，首次打开自动写入本机，之后点“开始分析”直接可用；要加更多期数仍可在“导入 / 设置”里粘贴追加。
+const SEED_DRAWS = [{"id":"26/125","date":"2026-11-28","nums":[17,18,22,23,35,40,13],"region":"HK"},{"id":"26/124","date":"2026-11-24","nums":[1,20,26,28,35,41,36],"region":"HK"},{"id":"26/123","date":"2026-11-19","nums":[12,18,32,45,47,49,41],"region":"HK"},{"id":"26/122","date":"2026-11-17","nums":[4,7,18,30,42,45,36],"region":"HK"},{"id":"26/121","date":"2026-11-15","nums":[2,8,11,35,43,47,48],"region":"HK"},{"id":"26/120","date":"2026-11-12","nums":[20,24,33,37,42,46,13],"region":"HK"},{"id":"26/119","date":"2026-11-10","nums":[3,11,13,15,17,24,19],"region":"HK"},{"id":"26/118","date":"2026-11-07","nums":[11,14,17,21,22,29,40],"region":"HK"},{"id":"26/117","date":"2026-11-05","nums":[11,20,28,29,42,47,46],"region":"HK"},{"id":"26/116","date":"2026-10-31","nums":[10,11,19,27,37,43,8],"region":"HK"},{"id":"26/115","date":"2026-10-27","nums":[2,4,18,21,24,47,31],"region":"HK"},{"id":"25/134","date":"2025-12-28","nums":[7,10,11,19,25,30,45],"region":"HK"},{"id":"25/133","date":"2025-12-25","nums":[1,2,4,30,41,43,13],"region":"HK"},{"id":"25/132","date":"2025-12-21","nums":[9,17,27,34,39,47,46],"region":"HK"},{"id":"25/131","date":"2025-12-18","nums":[6,23,28,31,33,34,11],"region":"HK"},{"id":"25/130","date":"2025-12-16","nums":[3,12,23,28,35,38,24],"region":"HK"},{"id":"25/129","date":"2025-12-13","nums":[10,17,19,28,45,49,1],"region":"HK"},{"id":"25/128","date":"2025-12-11","nums":[1,5,6,25,30,42,43],"region":"HK"},{"id":"25/127","date":"2025-12-06","nums":[4,6,26,28,34,40,25],"region":"HK"},{"id":"25/126","date":"2025-12-02","nums":[6,18,29,34,37,38,39],"region":"HK"},{"id":"25/125","date":"2025-11-25","nums":[1,2,17,35,37,48,8],"region":"HK"},{"id":"25/124","date":"2025-11-20","nums":[19,26,33,35,36,39,5],"region":"HK"},{"id":"25/123","date":"2025-11-18","nums":[2,4,10,26,28,36,23],"region":"HK"},{"id":"25/122","date":"2025-11-16","nums":[2,11,13,28,38,47,7],"region":"HK"},{"id":"25/121","date":"2025-11-13","nums":[10,11,28,30,37,39,15],"region":"HK"},{"id":"25/120","date":"2025-11-11","nums":[18,20,28,37,38,40,41],"region":"HK"},{"id":"25/119","date":"2025-11-08","nums":[7,9,16,17,33,46,49],"region":"HK"},{"id":"25/118","date":"2025-11-06","nums":[10,17,22,33,40,41,31],"region":"HK"},{"id":"25/117","date":"2025-11-04","nums":[19,20,26,28,39,44,4],"region":"HK"},{"id":"25/116","date":"2025-10-28","nums":[4,7,15,21,45,46,24],"region":"HK"},{"id":"25/115","date":"2025-10-25","nums":[6,7,27,36,39,43,1],"region":"HK"},{"id":"25/114","date":"2025-10-23","nums":[4,19,24,25,26,46,39],"region":"HK"},{"id":"25/113","date":"2025-10-21","nums":[1,8,9,11,18,32,13],"region":"HK"},{"id":"25/112","date":"2025-10-18","nums":[5,13,17,18,31,44,2],"region":"HK"},{"id":"25/111","date":"2025-10-16","nums":[2,11,32,40,43,48,12],"region":"HK"},{"id":"25/110","date":"2025-10-14","nums":[3,15,17,24,32,44,20],"region":"HK"},{"id":"25/109","date":"2025-10-11","nums":[5,6,18,19,30,39,7],"region":"HK"},{"id":"25/108","date":"2025-10-09","nums":[1,3,24,31,39,45,7],"region":"HK"},{"id":"25/107","date":"2025-10-06","nums":[15,17,19,23,24,34,33],"region":"HK"},{"id":"25/106","date":"2025-09-30","nums":[13,21,33,41,44,46,43],"region":"HK"},{"id":"25/105","date":"2025-09-27","nums":[8,14,16,18,26,48,44],"region":"HK"},{"id":"25/104","date":"2025-09-25","nums":[2,11,22,27,46,47,32],"region":"HK"},{"id":"25/103","date":"2025-09-20","nums":[8,13,17,24,36,43,41],"region":"HK"},{"id":"25/102","date":"2025-09-18","nums":[22,33,35,36,37,48,30],"region":"HK"},{"id":"25/101","date":"2025-09-16","nums":[14,21,22,28,32,33,25],"region":"HK"},{"id":"25/100","date":"2025-09-13","nums":[15,21,23,37,47,49,30],"region":"HK"},{"id":"25/099","date":"2025-09-11","nums":[11,21,22,25,32,44,38],"region":"HK"},{"id":"25/098","date":"2025-09-09","nums":[7,15,32,40,42,44,9],"region":"HK"},{"id":"25/097","date":"2025-09-06","nums":[6,19,22,23,34,43,11],"region":"HK"},{"id":"25/096","date":"2025-09-02","nums":[5,18,23,24,29,49,11],"region":"HK"},{"id":"25/095","date":"2025-08-30","nums":[6,18,31,33,44,49,2],"region":"HK"},{"id":"25/094","date":"2025-08-28","nums":[5,36,39,44,48,49,32],"region":"HK"},{"id":"25/093","date":"2025-08-26","nums":[2,3,16,25,38,48,6],"region":"HK"},{"id":"25/092","date":"2025-08-23","nums":[17,22,26,36,39,45,14],"region":"HK"},{"id":"25/091","date":"2025-08-21","nums":[6,8,10,23,32,45,3],"region":"HK"},{"id":"25/090","date":"2025-08-19","nums":[28,32,34,37,45,49,7],"region":"HK"},{"id":"25/089","date":"2025-08-16","nums":[4,10,15,20,32,38,26],"region":"HK"},{"id":"25/088","date":"2025-08-14","nums":[1,13,25,27,31,34,33],"region":"HK"},{"id":"25/087","date":"2025-08-12","nums":[8,16,18,28,29,32,20],"region":"HK"},{"id":"25/086","date":"2025-08-09","nums":[25,36,44,45,48,49,13],"region":"HK"},{"id":"25/085","date":"2025-08-07","nums":[3,7,25,29,37,39,8],"region":"HK"},{"id":"25/084","date":"2025-08-02","nums":[10,14,18,21,34,44,24],"region":"HK"},{"id":"25/083","date":"2025-07-31","nums":[10,21,23,27,35,47,39],"region":"HK"},{"id":"25/082","date":"2025-07-29","nums":[9,11,17,28,35,43,42],"region":"HK"},{"id":"25/081","date":"2025-07-26","nums":[19,22,25,32,33,45,36],"region":"HK"},{"id":"25/080","date":"2025-07-21","nums":[17,20,28,31,35,48,32],"region":"HK"},{"id":"25/079","date":"2025-07-19","nums":[6,25,29,40,48,49,42],"region":"HK"},{"id":"25/078","date":"2025-07-17","nums":[12,19,31,37,42,45,15],"region":"HK"},{"id":"25/077","date":"2025-07-15","nums":[9,12,23,30,31,44,5],"region":"HK"},{"id":"25/076","date":"2025-07-12","nums":[5,17,20,24,27,35,38],"region":"HK"},{"id":"25/075","date":"2025-07-10","nums":[6,13,23,25,32,39,34],"region":"HK"},{"id":"25/074","date":"2025-07-08","nums":[13,16,17,22,23,35,41],"region":"HK"},{"id":"25/073","date":"2025-07-06","nums":[5,9,22,33,46,47,36],"region":"HK"},{"id":"25/072","date":"2025-07-03","nums":[7,17,24,35,37,45,30],"region":"HK"},{"id":"25/071","date":"2025-06-29","nums":[19,29,32,34,42,46,20],"region":"HK"},{"id":"25/070","date":"2025-06-26","nums":[9,11,23,24,29,49,30],"region":"HK"},{"id":"25/069","date":"2025-06-24","nums":[3,21,28,33,45,49,29],"region":"HK"},{"id":"25/068","date":"2025-06-21","nums":[2,4,19,27,31,39,13],"region":"HK"},{"id":"25/067","date":"2025-06-19","nums":[7,12,13,18,34,35,6],"region":"HK"},{"id":"25/066","date":"2025-06-17","nums":[5,19,30,40,44,45,26],"region":"HK"},{"id":"25/065","date":"2025-06-12","nums":[6,25,32,36,39,45,13],"region":"HK"},{"id":"25/064","date":"2025-06-10","nums":[9,13,35,40,45,46,26],"region":"HK"},{"id":"25/063","date":"2025-06-07","nums":[9,15,27,30,34,39,19],"region":"HK"},{"id":"25/062","date":"2025-06-05","nums":[18,22,24,33,39,44,3],"region":"HK"},{"id":"25/061","date":"2025-06-03","nums":[1,2,13,15,41,46,27],"region":"HK"},{"id":"25/060","date":"2025-06-01","nums":[12,16,28,29,38,47,26],"region":"HK"},{"id":"25/059","date":"2025-05-29","nums":[5,6,16,21,24,35,33],"region":"HK"},{"id":"25/058","date":"2025-05-24","nums":[6,14,15,19,45,47,17],"region":"HK"},{"id":"25/057","date":"2025-05-22","nums":[4,11,26,29,34,35,18],"region":"HK"},{"id":"25/056","date":"2025-05-20","nums":[10,15,28,31,34,40,48],"region":"HK"},{"id":"25/055","date":"2025-05-17","nums":[12,22,27,29,32,34,9],"region":"HK"},{"id":"25/054","date":"2025-05-15","nums":[6,12,29,32,34,46,16],"region":"HK"},{"id":"25/053","date":"2025-05-13","nums":[13,26,27,41,45,49,46],"region":"HK"},{"id":"25/052","date":"2025-05-11","nums":[19,26,28,29,46,49,32],"region":"HK"},{"id":"25/051","date":"2025-05-08","nums":[6,11,17,22,27,43,24],"region":"HK"},{"id":"25/050","date":"2025-05-06","nums":[12,15,25,26,29,41,42],"region":"HK"},{"id":"25/049","date":"2025-05-03","nums":[18,20,30,35,47,49,44],"region":"HK"},{"id":"25/048","date":"2025-05-01","nums":[4,7,21,32,41,47,28],"region":"HK"},{"id":"25/047","date":"2025-04-29","nums":[20,21,24,30,32,38,47],"region":"HK"},{"id":"25/046","date":"2025-04-26","nums":[11,15,18,21,29,40,8],"region":"HK"}];
+try { if (!localStorage.getItem(KEY)) { localStorage.setItem(KEY, JSON.stringify(SEED_DRAWS)); } } catch (e) {}
+
+load();
+// 本机存储不可用时（部分手机内置浏览器会拦 localStorage），直接用内置的 11 期数据，保证打开就能分析
+if(!draws.length){ draws = SEED_DRAWS.slice(); try{ localStorage.setItem(KEY, JSON.stringify(draws)); }catch(e){} updateMeta(); }
+analyze();
+</script>
+</body></html>
